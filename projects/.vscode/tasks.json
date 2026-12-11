@@ -1,0 +1,44 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "cppbuild",
+			"label": "C/C++: gcc 生成活动文件",
+			"command": "/usr/bin/gcc",
+			"args": [
+				"-fdiagnostics-color=always",
+				"-g",
+				"${file}",
+				"./cJSON.c",
+				"./timer.c",
+				"./shared.c",
+				"./modbusmaster.c",
+				"-I/home/niu/projects",
+				"-I/home/niu/projects/include",
+				"-I/home/niu/projects/modbus/include/modbus",
+				"-o",
+				"${fileDirname}/${fileBasenameNoExtension}",
+				"-L/home/niu/projects/lib",
+				"-L/home/niu/projects/modbus/lib",
+				"-lpaho-mqtt3a",
+				"-lpaho-mqtt3as",
+				"-lpaho-mqtt3c",
+				"-lpaho-mqtt3cs",
+				"-lmodbus",
+				"-lpthread",
+				"-lm"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "编译器: /usr/bin/gcc"
+		}
+	]
+}
